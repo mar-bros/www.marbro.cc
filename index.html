@@ -1,18 +1,77 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en-AU">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=https://github.com/mar-bros">
-    <script>
-        window.location.replace("https://github.com/mar-bros");
-    </script>
-    <title>正在跳转 - mar-bros</title>
+  <meta charset="utf-8">
+  <script>
+    // Send Chinese browsers to /zh/ unless the visitor has picked a language
+    try {
+      if ((localStorage.getItem('lang') || navigator.language.slice(0, 2).toLowerCase()) === 'zh') { location.replace('/zh/' + location.hash); }
+    } catch { /* storage blocked: stay here */ }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Life in Australia, made easier</title>
+  <meta name="description" content="Apps for the weekly shop and the licence test. Qile is a shared family shopping list, RooPlater is Aussie licence prep in Chinese.">
+  <meta property="og:title" content="Life in Australia, made easier">
+  <meta property="og:description" content="Apps for the weekly shop and the licence test. Qile is a shared family shopping list, RooPlater is Aussie licence prep in Chinese.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.marbro.cc/">
+  <link rel="canonical" href="https://www.marbro.cc/">
+  <link rel="alternate" hreflang="en-AU" href="https://www.marbro.cc/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.marbro.cc/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://www.marbro.cc/">
+  <link rel="icon" href="/img/qile.svg">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-    <div style="text-align: center; margin-top: 50px; font-family: sans-serif;">
-        <h1>正在前往 mar-bros 组织</h1>
-        <p>页面正在自动跳转，如果没有反应，请点击下方链接：</p>
-        <a href="https://github.com/mar-bros">https://github.com/mar-bros</a>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar"><a class="lang" href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a></div>
+    <h1>Life in Australia,<br>
+made easier.</h1>
+    <p class="sub">Apps for the weekly shop and the licence test.</p>
+  </div>
+  <div class="pair"><div class="wrap">
+    <a class="mark" href="#qile"><span>Qile</span><img src="/img/qile.svg" alt=""><img class="echo" src="/img/qile.svg" alt=""></a>
+    <a class="mark" href="#rooplater"><span>RooPlater</span><img src="/img/roo.svg" alt=""><img class="echo" src="/img/roo.svg" alt=""></a>
+  </div></div>
+</header>
+<main>
+  <section class="app" id="qile"><div class="wrap">
+    <div class="text">
+      <h2>Qile</h2>
+      <p class="lead">Your family’s shopping list</p>
+      <p class="about">Add things as you think of them. Whoever’s at the shops picks them up, and everyone at home sees what’s done.</p>
+      <ul><li>Loyalty cards in one place, ready at the checkout</li><li>ALDI and Woolworths specials, every week</li><li>No money from supermarkets, no paid rankings</li></ul>
+      <p class="state"><b>In testing.</b> <span>By invitation for now.</span></p>
+      <a class="btn soft" href="mailto:hello@marbro.cc">Ask to try it</a>
     </div>
+    <div class="shot"><picture><source srcset="/img/qile-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/qile-en-light.webp" width="780" height="1600" loading="lazy" alt="Qile shopping list on a phone"></picture></div>
+  </div></section>
+  <section class="app flip" id="rooplater"><div class="wrap">
+    <div class="text">
+      <h2>RooPlater</h2>
+      <p class="lead">Aussie licence prep in Chinese</p>
+      <p class="about">Get the rules straight in Chinese first, then practise in English until you’re ready for the test.</p>
+      <ul><li>Questions in Chinese and English</li><li>Mock tests, and a list of what you got wrong</li><li>Step-by-step help to swap an overseas licence</li></ul>
+      <p class="state"><b>In progress.</b> <span>Starting with NSW.</span></p>
+    </div>
+    <div class="shot"><picture><source srcset="/img/roo-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/roo-light.webp" width="780" height="1600" loading="lazy" alt="A RooPlater practice question on a phone"></picture></div>
+  </div></section>
+  <section class="contact"><div class="wrap">
+    <h2>Got an idea, or something not working?</h2>
+    <p>Write to us in English or Chinese.</p>
+    <a class="btn" href="mailto:hello@marbro.cc">hello@marbro.cc</a>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <span>marbro.cc, independently made in Australia</span>
+  <nav><a href="https://github.com/mar-bros">GitHub</a></nav>
+</div></footer>
+<script>
+  document.querySelector('.lang').addEventListener('click', (e) => {
+    try { localStorage.setItem('lang', e.currentTarget.dataset.lang); } catch { /* storage blocked */ }
+  });
+</script>
+<script src="/sky.js"></script>
 </body>
 </html>

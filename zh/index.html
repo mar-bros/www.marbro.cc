@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在澳洲的日子，轻松一点</title>
+  <meta name="description" content="买菜、考驾照，各有一个小帮手。齐了是一家人的买菜清单，袋鼠驾考帮你用中文备考澳洲驾照。">
+  <meta property="og:title" content="在澳洲的日子，轻松一点">
+  <meta property="og:description" content="买菜、考驾照，各有一个小帮手。齐了是一家人的买菜清单，袋鼠驾考帮你用中文备考澳洲驾照。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.marbro.cc/zh/">
+  <link rel="canonical" href="https://www.marbro.cc/zh/">
+  <link rel="alternate" hreflang="en-AU" href="https://www.marbro.cc/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.marbro.cc/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://www.marbro.cc/">
+  <link rel="icon" href="/img/qile.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="bar"><a class="lang" href="/" lang="en-AU" hreflang="en-AU" data-lang="en">English</a></div>
+    <h1>在澳洲的日子，<br>
+轻松一点。</h1>
+    <p class="sub">买菜、考驾照，各有一个小帮手。</p>
+  </div>
+  <div class="pair"><div class="wrap">
+    <a class="mark" href="#qile"><span>齐了</span><img src="/img/qile.svg" alt=""><img class="echo" src="/img/qile.svg" alt=""></a>
+    <a class="mark" href="#rooplater"><span>袋鼠驾考</span><img src="/img/roo.svg" alt=""><img class="echo" src="/img/roo.svg" alt=""></a>
+  </div></div>
+</header>
+<main>
+  <section class="app" id="qile"><div class="wrap">
+    <div class="text">
+      <h2>齐了</h2>
+      <p class="lead">一家人的买菜清单</p>
+      <p class="about">想到什么就加上，谁去超市谁照着买。买到了，家里人马上看得到。</p>
+      <ul><li>会员卡放在一起，结账时直接出示</li><li>每周看 ALDI、Woolworths 特价</li><li>不收超市的钱，排序不看广告</li></ul>
+      <p class="state"><b>内测中。</b> <span>现在要受邀才能用。</span></p>
+      <a class="btn soft" href="mailto:hello@marbro.cc">写信申请试用</a>
+    </div>
+    <div class="shot"><picture><source srcset="/img/qile-zh-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/qile-zh-light.webp" width="780" height="1600" loading="lazy" alt="手机上的齐了买菜清单"></picture></div>
+  </div></section>
+  <section class="app flip" id="rooplater"><div class="wrap">
+    <div class="text">
+      <h2>袋鼠驾考</h2>
+      <p class="lead">用中文备考澳洲驾照</p>
+      <p class="about">先用中文把规则弄懂，再用英文练到能上考场。</p>
+      <ul><li>中文题库，中英对照</li><li>模拟考，错题随时重练</li><li>海外驾照怎么换，一步步带你办</li></ul>
+      <p class="state"><b>开发中。</b> <span>先做新州（NSW）。</span></p>
+    </div>
+    <div class="shot"><picture><source srcset="/img/roo-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/roo-light.webp" width="780" height="1600" loading="lazy" alt="手机上的袋鼠驾考练习题"></picture></div>
+  </div></section>
+  <section class="contact"><div class="wrap">
+    <h2>有想法，或者哪里不好用？</h2>
+    <p>写信给我们，中文英文都行。</p>
+    <a class="btn" href="mailto:hello@marbro.cc">hello@marbro.cc</a>
+  </div></section>
+</main>
+<footer><div class="wrap">
+  <span>marbro.cc，在澳大利亚独立开发</span>
+  <nav><a href="https://github.com/mar-bros">GitHub</a></nav>
+</div></footer>
+<script>
+  document.querySelector('.lang').addEventListener('click', (e) => {
+    try { localStorage.setItem('lang', e.currentTarget.dataset.lang); } catch { /* storage blocked */ }
+  });
+</script>
+<script src="/sky.js"></script>
+</body>
+</html>
