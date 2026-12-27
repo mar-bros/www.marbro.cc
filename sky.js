@@ -1,8 +1,8 @@
-// 首屏的背景，从 Accounts 的 static/js/sky.js 拷来，只改了水平线高度和画布放的位置：南极光、南十字星和水面倒影，WebGL 实时渲染，没有图片和第三方库。
-// 不支持 WebGL 或没有 JS 时，用 styles.css 里 .hero 的静态夜空渐变。
+// 首屏的夜空：南极光、南十字星和水面倒影，WebGL 实时渲染，没有图片和第三方库。水平线高度读 .sky 的 --hz；.sky.strip 只画一帧。
+// 不支持 WebGL 或没有 JS 时，用样式里 .sky 的静态夜空渐变
 const FRAGMENT = `
 precision highp float;
-uniform vec2 uRes; uniform float uTime, uDpr; uniform vec2 uPtr;
+uniform vec2 uRes; uniform float uTime, uDpr; uniform vec2 uPtr; uniform float uHz, uCross;
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
@@ -71,7 +71,7 @@ vec3 sky(vec2 p){
 
 void main(){
   vec2 px = gl_FragCoord.xy / uDpr, R = uRes / uDpr;
-  float hz = R.y * .26;                       // 水平线
+  float hz = R.y * uHz;                       // 水平线
   float U = max(R.y - hz, R.x*.55);
   vec2 p = vec2((px.x + uPtr.x*10.) / R.y, (px.y - hz) / U);
   vec3 c;
@@ -82,7 +82,7 @@ void main(){
     vec2 sp = px + uPtr*5.;
     float dim = up * (1. - .55*clamp(dot(a, vec3(.4)), 0., 1.));
     c += stars(sp, R.y) * dim;
-    float u = min(R.x*.075, 46.);
+    float u = min(R.x*.075, uCross);
     c += cross_(sp, vec2(R.x - max(u*1.5, R.x*.13), R.y - max(u*1.9, R.y*.16)), u);
   } else {
     // 水面：把天空倒过来，越近波纹越大
@@ -103,7 +103,8 @@ void main(){
   const canvas = document.createElement('canvas');
   canvas.id = 'sky';
   canvas.setAttribute('aria-hidden', 'true');
-  document.querySelector('.hero').prepend(canvas);
+  const host = document.querySelector('.sky');
+  host.prepend(canvas);
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
   if (!gl) { canvas.remove(); return; }                      // 不支持就用 CSS 里的静态夜空
   const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); return s; };
@@ -119,8 +120,10 @@ void main(){
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = (n) => gl.getUniformLocation(prog, n);
-  const uRes = u('uRes'), uTime = u('uTime'), uDpr = u('uDpr'), uPtr = u('uPtr');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const uRes = u('uRes'), uTime = u('uTime'), uDpr = u('uDpr'), uPtr = u('uPtr'), uHz = u('uHz'), uCross = u('uCross');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // 办事页（窄天空）只画一帧：和门面同一片天，但不耗电、不分散注意力
+  const still = { get matches() { return calm.matches || host.classList.contains('strip'); } };
   const START = 40;                                          // 从好看的一刻开始，静态时也停在这里
   let px = 0, py = 0, tx = 0, ty = 0, last = 0, clock = START, raf = 0;
 
@@ -130,6 +133,8 @@ void main(){
     const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
     gl.uniform2f(uRes, w, h); gl.uniform1f(uTime, clock); gl.uniform1f(uDpr, dpr); gl.uniform2f(uPtr, px, py);
+    gl.uniform1f(uHz, parseFloat(getComputedStyle(host).getPropertyValue('--hz')) / 100);
+    gl.uniform1f(uCross, host.classList.contains('strip') ? 20 : 46);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function frame(now) {
@@ -146,6 +151,7 @@ void main(){
   addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - .5; ty = .5 - e.clientY / innerHeight; }, { passive: true });
   addEventListener('resize', () => { if (still.matches) { draw(); } });
   document.addEventListener('visibilitychange', start);
-  still.addEventListener('change', start);
+  calm.addEventListener('change', start);
+  new ResizeObserver(() => { if (still.matches) { draw(); } }).observe(host);
   draw(); start();
 })();

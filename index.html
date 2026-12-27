@@ -20,17 +20,17 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://www.marbro.cc/zh/">
   <link rel="alternate" hreflang="x-default" href="https://www.marbro.cc/">
   <link rel="icon" href="/img/qile.svg">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=20261228">
 </head>
 <body>
-<header class="hero">
+<header class="sky full">
+  <div class="wrap bar"><a class="lang" href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a></div>
   <div class="wrap">
-    <div class="bar"><a class="lang" href="/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a></div>
-    <h1>Life in Australia,<br>
+    <h1>Life in Australia,
 made easier.</h1>
     <p class="sub">Apps for the weekly shop and the licence test.</p>
   </div>
-  <div class="pair"><div class="wrap">
+  <div class="stand"><div class="wrap">
     <a class="mark" href="#qile"><span>Qile</span><img src="/img/qile.svg" alt=""><img class="echo" src="/img/qile.svg" alt=""></a>
     <a class="mark" href="#rooplater"><span>RooPlater</span><img src="/img/roo.svg" alt=""><img class="echo" src="/img/roo.svg" alt=""></a>
   </div></div>
@@ -38,40 +38,41 @@ made easier.</h1>
 <main>
   <section class="app" id="qile"><div class="wrap">
     <div class="text">
-      <h2>Qile</h2>
+      <h2>Qile <span class="tag">In testing</span></h2>
       <p class="lead">Your family’s shopping list</p>
       <p class="about">Add things as you think of them. Whoever’s at the shops picks them up, and everyone at home sees what’s done.</p>
-      <ul><li>Loyalty cards in one place, ready at the checkout</li><li>ALDI and Woolworths specials, every week</li><li>No money from supermarkets, no paid rankings</li></ul>
-      <p class="state"><b>In testing.</b> <span>The phone app isn’t out yet, so use it on the web for now.</span></p>
-      <a class="btn soft" href="https://qile.marbro.cc/web/">Open on the web</a>
+      <ul class="ticks"><li>Loyalty cards in one place, ready at the checkout</li><li>ALDI and Woolworths specials, every week</li><li>No money from supermarkets, no paid rankings</li></ul>
+      <a class="btn" href="https://qile.marbro.cc/web/">Open on the web</a>
+      <p class="hint">The phone app isn’t out yet, so use it on the web for now.</p>
     </div>
     <div class="shot"><picture><source srcset="/img/qile-en-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/qile-en-light.webp" width="780" height="1600" loading="lazy" alt="Qile shopping list on a phone"></picture></div>
   </div></section>
   <section class="app flip" id="rooplater"><div class="wrap">
     <div class="text">
-      <h2>RooPlater</h2>
+      <h2>RooPlater <span class="tag">Live</span></h2>
       <p class="lead">Aussie licence prep in Chinese</p>
       <p class="about">Get the rules straight in Chinese first, then practise in English until you’re ready for the test.</p>
-      <ul><li>Questions in Chinese and English</li><li>Mock tests, and a list of what you got wrong</li><li>Step-by-step help to swap an overseas licence</li></ul>
-      <p class="state"><b>In progress.</b> <span>Starting with NSW.</span></p>
+      <ul class="ticks"><li>Questions in Chinese and English</li><li>Mock tests, and a list of what you got wrong</li><li>Step-by-step help to swap an overseas licence</li></ul>
+      <a class="btn" href="https://rooplater.marbro.cc/web/">Open on the web</a>
+      <p class="hint">Covers every state and territory. The phone app isn’t out yet, so use it on the web for now.</p>
     </div>
     <div class="shot"><picture><source srcset="/img/roo-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/roo-light.webp" width="780" height="1600" loading="lazy" alt="A RooPlater practice question on a phone"></picture></div>
   </div></section>
   <section class="contact"><div class="wrap">
     <h2>Got an idea, or something not working?</h2>
     <p>Write to us in English or Chinese.</p>
-    <a class="btn" href="mailto:hello@marbro.cc">hello@marbro.cc</a>
+    <a class="btn soft" href="mailto:hello@marbro.cc">hello@marbro.cc</a>
   </div></section>
 </main>
-<footer><div class="wrap">
-  <span>marbro.cc, independently made in Australia</span>
-  <nav><a href="https://github.com/mar-bros">GitHub</a></nav>
+<footer class="foot"><div class="wrap">
+  <span>Independently made in Australia</span>
+  <nav><a href="mailto:hello@marbro.cc">Contact us</a></nav>
 </div></footer>
 <script>
   document.querySelector('.lang').addEventListener('click', (e) => {
     try { localStorage.setItem('lang', e.currentTarget.dataset.lang); } catch { /* storage blocked */ }
   });
 </script>
-<script src="/sky.js"></script>
+<script src="/sky.js?v=20261228"></script>
 </body>
 </html>
