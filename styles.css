@@ -70,6 +70,14 @@ a.mark:hover img:not(.echo) { transform: translateY(-4px); }
 .text .hint { margin-top: 12px; font-size: 15px; color: var(--mute); }
 .app .shot { align-self: end; height: 600px; margin-top: 72px; }
 
+/* ---------- 404：顶上一条静止的夜空，下面一句话和一个按钮，和各产品的一样 ---------- */
+.sky.strip { --hz: 22%; height: 168px; }
+.strip .wrap, .lost .wrap { width: min(440px, 100% - 48px); }
+.lost { padding: 24px 0 48px; }
+.lost h1 { font-size: 22px; line-height: 1.35; }
+.lost p { margin-top: 8px; color: var(--ink2); }
+.lost .btn { width: 100%; margin-top: 24px; }
+
 .contact { padding: 88px 0; }
 .contact h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.25; }
 .contact p { margin: 10px 0 24px; color: var(--ink2); }
