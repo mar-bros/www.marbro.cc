@@ -65,7 +65,8 @@ a.mark:hover img:not(.echo) { transform: translateY(-4px); }
 .text .lead { margin-top: 6px; font-size: 20px; color: var(--ink2); }
 .about { margin-top: 24px; max-width: 30em; }
 .text .ticks { margin-top: 20px; }
-.text .btn { margin-top: 32px; }
+.text .btn { margin: 32px 16px 0 0; }
+.text .more { display: inline-flex; align-items: center; min-height: 50px; color: var(--brand-strong); font-weight: 600; }
 .text .hint { margin-top: 12px; font-size: 15px; color: var(--mute); }
 .app .shot { align-self: end; height: 600px; margin-top: 72px; }
 
