@@ -1,10 +1,10 @@
 /* marbro.cc 首页。首屏的夜空始终是深色，往下的内容跟随系统深浅色。颜色、字体、夜空和按钮跟各产品的网页是同一套，改了要一起改 */
 :root { color-scheme: light dark;
-  --bg: #f5f2ea; --card: #fff; --ink: #17201c; --ink2: #4e5a54; --mute: #626b65; --line: #e6e1d6; --fill: #efebe2;
-  --brand: #12805f; --on-brand: #fff; --brand-strong: #107556; --brand-soft: #dcf1e8; }
+  --bg: #f5f2ea; --card: #fff; --ink: #17201c; --ink2: #4e5a54; --mute: #626b65; --line: #e6e1d6; --fill: #efebe2; --edge: #cfc8b9;
+  --brand: #12805f; --btn: #12805f; --on-btn: #fff; --brand-strong: #107556; --brand-soft: #dcf1e8; }
 @media (prefers-color-scheme: dark) { :root {
-  --bg: #0e1412; --card: #17201c; --ink: #eef2ef; --ink2: #b3bdb7; --mute: #95a09a; --line: #26312c; --fill: #222c28;
-  --brand: #45c596; --on-brand: #04201a; --brand-strong: #62d4aa; --brand-soft: #143a2d; } }
+  --bg: #0e1412; --card: #17201c; --ink: #eef2ef; --ink2: #b3bdb7; --mute: #95a09a; --line: #26312c; --fill: #222c28; --edge: #3d4a44;
+  --brand: #45c596; --brand-strong: #62d4aa; --brand-soft: #143a2d; } }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased;
@@ -28,6 +28,9 @@ a { color: inherit; }
 .sky.full { height: 88vh; height: 88svh; min-height: 600px; max-height: 920px; }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding-top: 12px; box-sizing: content-box; font-size: 15px; }
 .bar b { font-weight: 600; }
+.home { display: inline-flex; align-items: center; gap: 10px; }
+.home img { width: 30px; height: 30px; border-radius: 22.5%; }
+.stand .btn { margin-left: auto; }
 .lang { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 44px; min-height: 44px; margin-left: auto; padding: 0 0 0 12px; text-decoration: none; }
 .sky h1 { margin-top: clamp(16px, 5vh, 52px); font-size: clamp(38px, 7vw, 68px); line-height: var(--title-lh); font-weight: 700; letter-spacing: var(--title-gap); white-space: pre-line; text-shadow: 0 2px 24px rgb(2 20 18 / 50%); }
 .sky .sub { margin-top: 16px; font-size: 20px; text-shadow: 0 1px 12px rgb(2 20 18 / 60%); }
@@ -41,10 +44,10 @@ a { color: inherit; }
 a.mark:hover img:not(.echo) { transform: translateY(-4px); }
 
 /* ---------- 组件 ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 10px 26px; border: 0; border-radius: 999px; background: var(--brand); color: var(--on-brand); font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 10px 26px; border: 0; border-radius: 999px; background: var(--btn); color: var(--on-btn); font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; }
 .btn:hover { filter: brightness(1.06); }
 .btn:active { transform: scale(.98); }
-.btn.soft { background: var(--brand-soft); color: var(--brand-strong); }
+.btn.soft { border: 1px solid var(--edge); background: var(--card); color: var(--ink); }   /* 次要按钮不用浅绿底配绿字 */
 .tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-strong); font-size: 13px; font-weight: 600; line-height: 1.6; white-space: nowrap; letter-spacing: 0; }
 .ticks { padding: 0; list-style: none; display: grid; gap: 10px; }
 .ticks li { display: flex; gap: 10px; }
@@ -66,10 +69,21 @@ a.mark:hover img:not(.echo) { transform: translateY(-4px); }
 .about { margin-top: 24px; max-width: 30em; }
 .text .ticks { margin-top: 20px; }
 .text .btn { margin: 32px 16px 0 0; }
-.text .more { display: inline-flex; align-items: center; min-height: 50px; color: var(--brand-strong); font-weight: 600; }
-.text .ticks + .more { margin-top: 16px; }
+.text .more { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.text .more::after { content: ""; width: 7px; height: 7px; margin-left: 8px; border: solid var(--mute); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.text .more:hover { color: var(--brand-strong); }
+.ways { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
 .text .hint { margin-top: 12px; font-size: 15px; color: var(--mute); }
 .app .shot { align-self: end; height: 600px; margin-top: 72px; }
+
+/* 还没开放的产品：整段灰度，不给入口。滤镜加在里面，不影响底色 */
+.app.wait .wrap { filter: grayscale(1); }
+.app.wait .shot { opacity: .7; }
+.app.wait h2 { color: var(--ink2); }
+.tag.wait { background: var(--fill); color: var(--ink2); }
+.who { border-top: 1px solid var(--line); }
+.who p { max-width: 38em; margin-bottom: 0; }
+.who + .contact { padding-top: 0; }
 
 /* ---------- 404：顶上一条静止的夜空，下面一句话和一个按钮，和各产品的一样 ---------- */
 .sky.strip { --hz: 22%; height: 168px; }
@@ -94,5 +108,6 @@ a.mark:hover img:not(.echo) { transform: translateY(-4px); }
   .text { padding: 56px 0 0; }
   .app .shot { justify-self: center; width: min(320px, 100%); height: 460px; margin-top: 44px; }
   .contact { padding: 64px 0; }
+  .stand .btn { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .mark img { transition: none; } }
